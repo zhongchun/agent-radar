@@ -44,7 +44,23 @@ https://github.com/zhongchun/agent-radar/blob/main/202608/agent-report-20260807.
 - ⏰ 每天 7:05 自动搜索并生成
 - 📂 自动分类保存到对应年月文件夹
 - 🔗 Git commit + push 到 GitHub
-- 📩 推送摘要到飞书 Home Channel
+- 📩 推送摘要到飞书群机器人（webhook，可选）
+
+### 飞书推送配置
+
+摘要通过飞书自定义机器人发送，只需配置一次：
+
+1. 在飞书群设置 → 群机器人 → 添加机器人 → **自定义机器人**，复制 webhook 地址；
+2. 复制 `.feishu.env.example` 为 `.feishu.env`（已 gitignore），填入 `FEISHU_WEBHOOK_URL`；若机器人启用了「签名校验」，再填 `FEISHU_WEBHOOK_SECRET`；
+3. 手动测试：
+
+```bash
+python3 scripts/notify_feishu.py --date 20261129 \
+  --report 202611/agent-report-20261129.md \
+  --summary $'- 要点一\n- 要点二'
+```
+
+未配置 webhook 时脚本会打印 `skipped` 并以 0 退出，日报生成与推送不受影响。
 
 ## 报告存档
 
