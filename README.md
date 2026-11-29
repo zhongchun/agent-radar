@@ -41,7 +41,7 @@ https://github.com/zhongchun/agent-radar/blob/main/202608/agent-report-20260807.
 
 通过 Hermes Agent Cronjob 驱动，无需手动操作：
 
-- ⏰ 每天 7:10 自动搜索并生成
+- ⏰ 每天 7:05 自动搜索并生成
 - 📂 自动分类保存到对应年月文件夹
 - 🔗 Git commit + push 到 GitHub
 - 📩 推送摘要到飞书 Home Channel
@@ -50,6 +50,9 @@ https://github.com/zhongchun/agent-radar/blob/main/202608/agent-report-20260807.
 
 按月份浏览（点击进入对应月份目录）：
 
+- [2026-11](202611/)
+- [2026-10](202610/)
+- [2026-09](202609/)
 - [2026-08](202608/)
 - [2026-07](202607/)
 - [2026-06](202606/)
