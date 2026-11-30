@@ -6,7 +6,7 @@ AI Agent 领域每日雷达 —— 由 Hermes Agent 自动生成，覆盖国内�
 
 ## 日报内容
 
-每天北京时间 7:10 自动生成，报告分为六大板块：
+每天北京时间 07:05 自动生成，**内容覆盖前一日（执行日的前一天）全天**，报告分为六大板块：
 
 - **一、国内动态** — 中国 AI Agent 新闻、产品发布、政策动态
 - **二、国际动态** — 国外 AI Agent 新闻、技术突破
@@ -41,7 +41,8 @@ https://github.com/zhongchun/agent-radar/blob/main/202608/agent-report-20260807.
 
 通过 Hermes Agent Cronjob 驱动，无需手动操作：
 
-- ⏰ 每天 7:05 自动搜索并生成（系统 06:58 定时唤醒 + caffeinate 保活，避免睡眠打断）
+- ⏰ 每天 07:05 自动搜索并生成（系统 06:58 定时唤醒 + caffeinate 保活，避免睡眠打断）
+- 📅 执行日与报告日不同：07:05 跑的是「昨天」的日报（`TZ=Asia/Shanghai date -v-1d`），当天数据还没成形；文件名、commit message、飞书卡片都用报告日
 - 📂 自动分类保存到对应年月文件夹
 - 🔗 Git commit + push 到 GitHub
 - 📊 附录数据由 `scripts/fetch_appendix_data.py` 抓取：Star-History 趋势（解析官方 SVG 图表）与 PostTrainBench 榜单（读取榜单数据文件）
