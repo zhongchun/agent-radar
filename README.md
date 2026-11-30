@@ -41,12 +41,27 @@ https://github.com/zhongchun/agent-radar/blob/main/202608/agent-report-20260807.
 
 通过 Hermes Agent Cronjob 驱动，无需手动操作：
 
-- ⏰ 每天 7:05 自动搜索并生成
+- ⏰ 每天 7:05 自动搜索并生成（系统 06:58 定时唤醒 + caffeinate 保活，避免睡眠打断）
 - 📂 自动分类保存到对应年月文件夹
 - 🔗 Git commit + push 到 GitHub
-- 📩 推送摘要到飞书群机器人（webhook，可选）
+- 📊 附录数据由 `scripts/fetch_appendix_data.py` 抓取：Star-History 趋势（解析官方 SVG 图表）与 PostTrainBench 榜单（读取榜单数据文件）
+- 📩 以 Markdown 卡片推送摘要到飞书（`scripts/send_feishu.py`，应用凭证直发，`lark_md` 渲染加粗与链接）
 
 ### 飞书推送配置
+
+两种方式，推荐第一种：
+
+**A. 应用凭证 + Markdown 卡片（默认，日报任务用这个）**
+
+```bash
+python3 scripts/send_feishu.py --date 20261130 \
+  --report 202611/agent-report-20261130.md \
+  --summary-file summary.md --chat-id oc_xxxxxxxx
+```
+
+凭证取 `FEISHU_APP_ID` / `FEISHU_APP_SECRET`（环境变量或 `~/.hermes/.env`），卡片用 `lark_md` 渲染，加粗、链接、分隔线都能正常显示。
+
+**B. 群自定义机器人 webhook（可选）**
 
 摘要通过飞书自定义机器人发送，只需配置一次：
 

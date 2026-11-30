@@ -1,6 +1,6 @@
 # AI Agent 日报 — 2026年11月29日
 
-> 本报告由 DSH 定时任务自动生成，覆盖国内外 AI Agent 领域的最新动态。
+> 本报告由 Hermes Agent 定时任务自动生成，覆盖国内外 AI Agent 领域的最新动态。
 > 信息来源：Hacker News（Algolia API，11/27–11/29）、arXiv cs.MA 最新列表（截至 11/26）、GitHub API 与 Trending、量子位 / 机器之心 / 36氪 / 读懂AI时代、PostTrainBench 榜单。
 
 ## 📑 目录
@@ -221,4 +221,4 @@ Star-History 站点为动态渲染，本次抓取未取得完整时序数据（�
 
 ---
 
-*本报告由 DSH 定时任务生成；数据抓取时间 2026-11-29 17:55（Asia/Shanghai）。*
+*本报告由 Hermes Agent 定时任务生成；数据抓取时间 2026-11-29 17:55（Asia/Shanghai）。*

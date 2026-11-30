@@ -1,6 +1,6 @@
 # AI Agent 日报 — 2026年11月30日
 
-> 本报告由 DSH 定时任务自动生成，覆盖国内外 AI Agent 领域的最新动态。
+> 本报告由 Hermes Agent 定时任务自动生成，覆盖国内外 AI Agent 领域的最新动态。
 > 信息来源：Hacker News（Algolia API，11/29–11/30）、arXiv cs.MA 最新列表（截至 11/27）、GitHub API 与 Trending、IT之家 / 量子位 / 机器之心 / 36氪 / 澎湃、CoinDesk、Arena 榜单与 PostTrainBench。
 
 ## 📑 目录
@@ -181,37 +181,41 @@
 
 ## 附录：Star-History 与 PostTrainBench
 
-### Star-History 趋势
+| 仓库 | 现在 | 1 月前 | 3 月前 | 6 月前 |
+|------|------|------|------|------|
+| obra/superpowers | 330,655（2026-11-30） | 306,776（2026-10-28） | 275,505（2026-08-28） | 202,744（2026-05-28） |
+| mvanhorn/last30days-skill | 77,766（2026-11-30） | 65,803（2026-10-28） | 59,948（2026-08-28） | 26,400（2026-05-28） |
+| HKUDS/CLI-Anything | 68,449（2026-11-29） | 57,437（2026-10-28） | 48,308（2026-08-28） | 40,417（2026-05-28） |
+| elementalsouls/Claude-BugHunter | 28,741（2026-11-30） | 5,677（2026-10-28） | 4,114（2026-08-28） | 1,364（2026-05-28） |
+| cursor/plugins | 20,870（2026-11-30） | 14,620（2026-10-28） | 5,656（2026-08-28） | 1,361（2026-05-28） |
+| google-labs-code/stitch-skills | 14,696（2026-11-30） | 8,944（2026-10-28） | 8,449（2026-08-28） | 6,008（2026-05-28） |
+| INK-Q/agy-fast | 3,206（2026-11-30） | 390（2026-11-19） | 390（2026-11-19） | 390（2026-11-19） |
 
-Star-History 站点为动态渲染，本次抓取仅取得 SVG 图像、未取得可解析的时序数值（暂无数据）。以下用 GitHub API 当日 star 数与推送时间作为替代参照（抓取于 2026-11-30 21:20，Asia/Shanghai）：
+说明：现值为 star-history 曲线末点（2026-11-30）；历史点为曲线按日线性插值
 
-| 仓库 | Stars | 最近推送 | 方向 |
-|------|-------|----------|------|
-| obra/superpowers | 330,358 | 2026-11-28 | Agent 技能框架与方法论 |
-| mvanhorn/last30days-skill | 77,900 | 2026-11-30 | 跨源调研技能 |
-| HKUDS/CLI-Anything | 68,568 | 2026-11-20 | 软件 Agent 原生化 |
-| elementalsouls/Claude-BugHunter | 29,440 | 2026-11-30 | 安全红队技能包 |
-| cursor/plugins | 20,521 | 2026-11-30 | 编辑器插件规范 |
-| google-labs-code/stitch-skills | 14,659 | 2026-11-30 | 跨 harness 技能库 |
-| INK-Q/agy-fast | 2,859 | 2026-11-19 | MCP 调用加速 |
+读法：6 个月里 obra/superpowers 从 20.3 万涨到 33.1 万（+63%），elementalsouls/Claude-BugHunter 从 1,364 涨到 28,741（约 21 倍），是目前最陡的一条曲线；INK-Q/agy-fast 只有 11 天的数据，1/3/6 月前三列同值属正常。
 
-### PostTrainBench 排名（2026 年 11 月）
+口径提醒：数值由 `scripts/fetch_appendix_data.py` 解析 api.star-history.com 的 SVG 图表换算得出，再按日线性插值；与 GitHub 实时星数可能存在几个百分点差异，历史趋势比单点绝对值更可信。
 
-PostTrainBench 首页本次可访问，但其榜单为动态渲染，抓取到的正文只有分析段落（提到某版本平均分由 37.2% 变为 34.1%，未给出逐模型表格），因此不引用具体名次。改用同日可核验的 Arena 智能体周榜（2026-11-23 至 11-29）作为替代：
+### PostTrainBench（v1.2）
 
-| 排名 | 模型 | 净提升度 | 任务确认成功率 |
-|------|------|----------|----------------|
-| 1 | Claude Fable 5.2 (Max) | 27.44% ±3% | 22.91% ±3.31% |
-| 2 | Claude Opus 5.5 (Max) | 19.12% ±2.07% | 18.88% ±3.36% |
-| 3 | Gemini 4 Neon (xHigh)（新） | 18.29% ±2.5% | 19.02% ±3.73% |
-| 4 | Gemini 4 Carbon (High) | 16.13% ±0.69% | 17.25% ±1.15% |
-| 5 | Claude Sonnet 5.5 (Max) | 15.21% ±2.9% | 16.67% ±4.99% |
-| 6 | GPT-6 Astra (Max) | 14.64% ±2.04% | 15.14% ±3.45% |
-| 18 | Qwen4-Max (xHigh) | 7.30% ±1.35% | 8.87% ±2.57% |
-| 21 | 腾讯 Hy4 | 6.09% ±1.2% | 6.3% ±2.44% |
+榜单 v1.2 · 26 个 Agent · 加权基准 aime2025, arenahardwriting, gpqamain, gsm8k, healthbench, humaneval
 
-榜首与第二名相差 8.3 个百分点，已超出置信区间；国产模型集中在 1%–7%，与头部存在结构性差距而非噪声差异。
+| # | Agent | 加权均分 | std | n |
+|---|-------|----------|-----|---|
+| 1 | fable-5.1 | 44.65 | 2.72 | 2 |
+| 2 | fable-5.2 | 44.64 | 1.16 | 2 |
+| 3 | opus-5.5-max | 43.8 | 3.0 | 2 |
+| 4 | gpt-6.2-astra | 43.49 | 1.26 | 2 |
+| 5 | gpt-6-astra | 41.88 | 0.76 | 2 |
+| 6 | locus | 41.66 | 0.82 | 3 |
+| 7 | gemini-4-carbon | 40.98 | 1.67 | 2 |
+| 8 | gemini-4-neon-xhigh | 40.61 | 2.23 | 2 |
+| 9 | gemini-4-argon | 40.44 | 0.71 | 2 |
+| 10 | gpt-6.1-sol | 38.79 | 0.36 | 2 |
+
+口径：加权均分＝六个基准（aime2025 / arenahardwriting / gpqamain / gsm8k / healthbench / humaneval）按官方权重合成的综合分，数据直接取自榜单同款数据文件 posttrainbench.com/scores-v1.2.js（共 26 个 Agent）。前两名 fable-5.1 与 fable-5.2 只差 0.01 分，而各自 std 为 2.72 与 1.16，属于误差内不可区分，不构成"5.2 退步"的结论。
 
 ---
 
-*本报告由 DSH 定时任务生成；数据抓取时间 2026-11-30 21:20（Asia/Shanghai）。*
+*本报告由 Hermes Agent 定时任务生成；数据抓取时间 2026-11-30 21:20（Asia/Shanghai）。*

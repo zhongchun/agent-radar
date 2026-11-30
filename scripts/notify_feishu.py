@@ -93,7 +93,7 @@ def build_payload(args, summary: str) -> dict:
         {
             "tag": "note",
             "elements": [
-                {"tag": "plain_text", "content": "由 DSH 定时任务自动生成 · Asia/Shanghai"}
+                {"tag": "plain_text", "content": "由 Hermes Agent 定时任务自动生成 · Asia/Shanghai"}
             ],
         }
     )
