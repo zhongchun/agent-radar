@@ -195,12 +195,24 @@ def star_history(repos: List[str], months_back: int = 6, use_github: bool = True
     def y_to_stars(y: float) -> int:
         return int(round(s0 + (s0_y - y) / px_per_star))
 
-    series = [
-        path_points(d)
-        for d in re.findall(r'<path fill="none" stroke="#[0-9a-fA-F]{6}" d="([^"]+)"', html)
-    ]
-    if len(series) != len(repos):
-        notes.append(f"star-history 返回 {len(series)} 条曲线，与请求的 {len(repos)} 个仓库不一致，按顺序对应")
+    # map every curve to its repo through the legend swatch colours: the chart draw
+    # order is not the request order.
+    colors = re.findall(r'<rect[^>]*style="fill:(#[0-9a-fA-F]{6})"', html)
+    labels = [re.sub(r"<[^>]+>", "", m).strip() for m in re.findall(r'<text[^>]*x="42"[^>]*>(.*?)</text>', html)]
+    by_slug = {r.lower(): r for r in repos}
+    color_to_repo: Dict[str, str] = {}
+    for color, label in zip(colors, labels):
+        repo = by_slug.get(label.lower())
+        if repo:
+            color_to_repo[color] = repo
+    series: Dict[str, List[Tuple[float, float]]] = {}
+    for color, d in re.findall(r'<path fill="none" stroke="(#[0-9a-fA-F]{6})" d="([^"]+)"', html):
+        repo = color_to_repo.get(color)
+        if repo:
+            series[repo] = path_points(d)
+    missing = [r for r in repos if r not in series]
+    if missing:
+        notes.append(f"star-history: 图例中未找到 {', '.join(missing)}")
     out = []
     today = date.today()
     checkpoints = []
@@ -210,7 +222,8 @@ def star_history(repos: List[str], months_back: int = 6, use_github: bool = True
         m = (m - 1) % 12 + 1
         checkpoints.append((f"{back} 个月前" if back else "最新", date(y, m, min(today.day, 28))))
 
-    for repo, points in zip(repos, series):
+    for repo in repos:
+        points: List[Tuple[float, float]] = series.get(repo) or []
         if not points:
             notes.append(f"{repo}: 曲线无可解析点")
             continue
@@ -245,7 +258,7 @@ def star_history(repos: List[str], months_back: int = 6, use_github: bool = True
         out.append(row)
 
     if series:
-        lag = x_to_date(max(points[-1][0] for points in series)).isoformat()
+        lag = x_to_date(max(pts[-1][0] for pts in series.values())).isoformat()
         src = "现值为 GitHub API 当日读数" if use_github and all("最新" in row for row in out) else f"现值为 star-history 曲线末点（{lag}）"
         notes.append(f"{src}；历史点为曲线按日线性插值")
     return out, notes
